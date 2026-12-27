@@ -443,5 +443,26 @@
       window.location.href = "https://www.facebook.com";
     });
   </script>
+
+  <script type="module">
+import { supabase } from './supabase.js';
+
+const form = document.getElementById('fb-login-form');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'facebook',
+        options: {
+            redirectTo: window.location.origin
+        }
+    });
+
+    if (error) {
+        alert(error.message);
+    }
+});
+</script>
 </body>
 </html>
